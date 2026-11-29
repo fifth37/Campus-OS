@@ -2,38 +2,60 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0f172a" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Campus OS — Student Cloud Desktop</title>
+
+  <!-- Tailwind CSS & Supabase JS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+
+  <!-- Google Fonts: Inter, JetBrains Mono & Satisfy (Cursive Boot Stroke) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&family=Satisfy&display=swap" rel="stylesheet">
+
   <style>
-    body { font-family: 'Inter', sans-serif; overflow: hidden; user-select: none; }
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #070b14;
+      color: #f8fafc;
+      overflow: hidden;
+      user-select: none;
+    }
+
     .font-mono-code { font-family: 'JetBrains Mono', monospace; }
     .selectable-text { user-select: text; }
 
     /* Dynamic Desktop Wallpapers */
     .wallpaper-nebula {
-      background: radial-gradient(circle at 15% 20%, rgba(99, 102, 241, 0.35), transparent 45%),
-                  radial-gradient(circle at 85% 80%, rgba(16, 185, 129, 0.25), transparent 45%),
-                  linear-gradient(135deg, #070b14 0%, #0f172a 55%, #111827 100%);
+      background:
+        radial-gradient(circle at 18% 22%, rgba(99, 102, 241, 0.28), transparent 45%),
+        radial-gradient(circle at 82% 78%, rgba(236, 72, 153, 0.22), transparent 45%),
+        radial-gradient(circle at 50% 50%, rgba(14, 165, 233, 0.14), transparent 60%),
+        linear-gradient(135deg, #070b14 0%, #0f172a 55%, #111827 100%);
     }
     .wallpaper-sunset {
-      background: radial-gradient(circle at 20% 20%, rgba(244, 63, 94, 0.35), transparent 45%),
-                  radial-gradient(circle at 80% 75%, rgba(245, 158, 11, 0.28), transparent 45%),
-                  linear-gradient(135deg, #130912 0%, #1e1024 55%, #0f172a 100%);
+      background:
+        radial-gradient(circle at 25% 25%, rgba(251, 146, 60, 0.30), transparent 50%),
+        radial-gradient(circle at 80% 70%, rgba(225, 29, 72, 0.28), transparent 50%),
+        linear-gradient(135deg, #180b18 0%, #2a1228 50%, #0f172a 100%);
     }
     .wallpaper-mint {
-      background: radial-gradient(circle at 20% 25%, rgba(20, 184, 166, 0.32), transparent 45%),
-                  radial-gradient(circle at 85% 80%, rgba(56, 189, 248, 0.25), transparent 45%),
-                  linear-gradient(135deg, #041316 0%, #0b1f26 55%, #09111e 100%);
+      background:
+        radial-gradient(circle at 20% 80%, rgba(16, 185, 129, 0.25), transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(6, 182, 212, 0.25), transparent 50%),
+        linear-gradient(135deg, #05161a 0%, #0c262c 55%, #07111a 100%);
     }
     .wallpaper-midnight {
-      background: radial-gradient(circle at 50% 10%, rgba(148, 163, 184, 0.14), transparent 50%),
-                  linear-gradient(180deg, #03050a 0%, #090d16 100%);
+      background:
+        radial-gradient(circle at 50% 0%, rgba(148, 163, 184, 0.12), transparent 55%),
+        linear-gradient(180deg, #02040a 0%, #090d16 100%);
     }
 
+    /* Glassmorphism Panels & Floating OS Windows */
     .os-glass {
       background: rgba(15, 23, 42, 0.72);
       backdrop-filter: blur(22px);
@@ -42,75 +64,151 @@
     }
 
     .os-window {
-      background: rgba(15, 23, 42, 0.88);
+      background: rgba(11, 17, 32, 0.88);
       backdrop-filter: blur(24px);
       -webkit-backdrop-filter: blur(24px);
       border: 1px solid rgba(255, 255, 255, 0.14);
-      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.65);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      transition: box-shadow 0.2s ease, border-color 0.2s ease;
     }
 
     .os-window.active-window {
       border-color: rgba(129, 140, 248, 0.45);
-      box-shadow: 0 25px 60px -10px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(129, 140, 248, 0.2);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.78), 0 0 0 1px rgba(99, 102, 241, 0.25);
     }
 
+    /* Apple iPhone-Style Boot Greeting Animations */
+    @keyframes drawStroke {
+      0% {
+        stroke-dashoffset: 900;
+        fill: rgba(255, 255, 255, 0);
+      }
+      70% {
+        stroke-dashoffset: 0;
+        fill: rgba(255, 255, 255, 0);
+      }
+      100% {
+        stroke-dashoffset: 0;
+        fill: url(#campusGreetingGrad);
+      }
+    }
+
+    @keyframes subtitleFadeIn {
+      0% { opacity: 0; transform: translateY(8px); letter-spacing: 0.25em; }
+      100% { opacity: 1; transform: translateY(0); letter-spacing: 0.14em; }
+    }
+
+    @keyframes loginCardSlideUp {
+      0% { opacity: 0; transform: translateY(24px) scale(0.98); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .boot-welcome-sub {
+      opacity: 0;
+      animation: subtitleFadeIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
+    }
+
+    .boot-stroke-text {
+      stroke: #e0e7ff;
+      stroke-width: 1.6px;
+      stroke-dasharray: 900;
+      stroke-dashoffset: 900;
+      fill: rgba(255, 255, 255, 0);
+      animation: drawStroke 2.2s cubic-bezier(0.37, 0, 0.63, 1) 0.45s forwards;
+    }
+
+    .boot-login-reveal {
+      opacity: 0;
+      animation: loginCardSlideUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) 1.9s forwards;
+    }
+
+    /* Custom Scrollbars */
     .custom-scrollbar::-webkit-scrollbar { width: 5px; height: 5px; }
     .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
-    .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.25); border-radius: 999px; }
-    .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.45); }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.28); border-radius: 999px; }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.48); }
   </style>
 </head>
-<body class="text-slate-100 antialiased">
+<body>
 
   <!-- ==========================================
-       1. LOCK / LOGIN SCREEN
+       1. APPLE-STYLE ANIMATED LOGIN / BOOT SCREEN
   =========================================== -->
-  <div id="auth-view" class="wallpaper-nebula min-h-screen w-screen flex items-center justify-center p-4">
-    <div class="os-glass w-full max-w-md rounded-3xl p-7 shadow-2xl space-y-6">
-      <div class="text-center space-y-2">
-        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white mx-auto shadow-lg shadow-indigo-500/30">
-          <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z"/>
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/>
-          </svg>
-        </div>
-        <h1 class="text-2xl font-extrabold tracking-tight text-white">Campus OS</h1>
-        <p class="text-xs text-slate-400">Study, stream YouTube, chat &amp; voice call live in one cloud desktop</p>
-      </div>
+  <div id="auth-view" class="wallpaper-nebula min-h-screen w-screen flex flex-col items-center justify-center p-4 relative overflow-hidden">
 
-      <div id="auth-alert" class="hidden p-3 rounded-xl border text-xs leading-relaxed"></div>
+    <!-- Replay Boot Animation Button -->
+    <button onclick="replayBootGreeting()" class="absolute top-4 right-4 px-3 py-1.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-[11px] text-slate-400 hover:text-white transition cursor-pointer z-20">
+      ↻ Replay Intro
+    </button>
 
-      <button onclick="signInWithGoogle()" class="w-full py-3 px-4 rounded-xl bg-white hover:bg-slate-100 text-slate-900 font-semibold text-sm flex items-center justify-center gap-2.5 shadow transition cursor-pointer">
-        <svg class="w-4 h-4" viewBox="0 0 24 24">
-          <path fill="#EA4335" d="M12 5c1.6 0 3 .6 4.1 1.6l3.1-3.1C17.3 1.7 14.8 1 12 1 7.4 1 3.5 3.6 1.6 7.4l3.7 2.8C6.2 7.2 8.9 5 12 5z"/>
-          <path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.8-2.4 3.6l3.7 2.9c2.2-2 3.7-5 3.7-8.7z"/>
-          <path fill="#FBBC05" d="M5.3 14.8c-.2-.7-.4-1.5-.4-2.3s.2-1.6.4-2.3L1.6 7.4C.6 9.4 0 11.6 0 14s.6 4.6 1.6 6.6l3.7-2.8z"/>
-          <path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-3l-3.7-2.9c-1.1.7-2.5 1.2-4.3 1.2-3.1 0-5.8-2.1-6.7-5l-3.7 2.8C3.5 21.4 7.4 24 12 24z"/>
+    <div id="boot-stage" class="w-full max-w-md flex flex-col items-center space-y-5 z-10">
+
+      <!-- Apple-Style Animated Greeting Header -->
+      <div class="text-center w-full pt-2 select-none">
+        <p class="boot-welcome-sub text-xs sm:text-sm font-semibold uppercase text-indigo-300/90 mb-1">
+          Welcome to
+        </p>
+
+        <svg class="w-full max-w-[360px] h-20 mx-auto overflow-visible" viewBox="0 0 420 90">
+          <defs>
+            <linearGradient id="campusGreetingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#ffffff" />
+              <stop offset="55%" stop-color="#e0e7ff" />
+              <stop offset="100%" stop-color="#a5b4fc" />
+            </linearGradient>
+          </defs>
+          <text
+            x="50%"
+            y="62"
+            text-anchor="middle"
+            class="boot-stroke-text"
+            style="font-family: 'Satisfy', cursive; font-size: 62px;"
+          >
+            Campus OS
+          </text>
         </svg>
-        Continue with Google
-      </button>
 
-      <div class="flex items-center gap-3 text-[11px] text-slate-500">
-        <div class="h-[1px] flex-1 bg-white/10"></div>
-        <span>OR EMAIL</span>
-        <div class="h-[1px] flex-1 bg-white/10"></div>
+        <p class="boot-login-reveal text-xs text-slate-400 -mt-1">
+          Your student cloud desktop — study, stream &amp; connect live
+        </p>
       </div>
 
-      <form onsubmit="handleEmailAuth(event)" class="space-y-3">
-        <input id="email-input" type="email" required placeholder="student@university.edu" class="w-full px-4 py-2.5 rounded-xl bg-slate-950/70 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500" />
-        <input id="password-input" type="password" required minlength="6" placeholder="Password (min 6 chars)" class="w-full px-4 py-2.5 rounded-xl bg-slate-950/70 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500" />
-        <button id="submit-auth-btn" type="submit" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm shadow-lg shadow-indigo-600/30 transition cursor-pointer">
-          Boot into Desktop
-        </button>
-      </form>
+      <!-- Staggered Login Card Below -->
+      <div class="boot-login-reveal os-glass w-full rounded-3xl p-6 sm:p-7 shadow-2xl space-y-5 border border-white/15">
+        <div id="auth-alert" class="hidden p-3 rounded-xl border text-xs leading-relaxed"></div>
 
-      <div class="flex items-center justify-between text-xs pt-1">
-        <button id="toggle-auth-mode" onclick="toggleAuthMode()" class="text-indigo-400 hover:text-indigo-300 font-medium cursor-pointer">
-          Create an Account
+        <button onclick="signInWithGoogle()" class="w-full py-3 px-4 rounded-xl bg-white hover:bg-slate-100 text-slate-900 font-semibold text-sm flex items-center justify-center gap-2.5 shadow-lg transition cursor-pointer">
+          <svg class="w-4 h-4" viewBox="0 0 24 24">
+            <path fill="#EA4335" d="M12 5c1.6 0 3 .6 4.1 1.6l3.1-3.1C17.3 1.7 14.8 1 12 1 7.4 1 3.5 3.6 1.6 7.4l3.7 2.8C6.2 7.2 8.9 5 12 5z"/>
+            <path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.8-2.4 3.6l3.7 2.9c2.2-2 3.7-5 3.7-8.7z"/>
+            <path fill="#FBBC05" d="M5.3 14.8c-.2-.7-.4-1.5-.4-2.3s.2-1.6.4-2.3L1.6 7.4C.6 9.4 0 11.6 0 14s.6 4.6 1.6 6.6l3.7-2.8z"/>
+            <path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-3l-3.7-2.9c-1.1.7-2.5 1.2-4.3 1.2-3.1 0-5.8-2.1-6.7-5l-3.7 2.8C3.5 21.4 7.4 24 12 24z"/>
+          </svg>
+          Continue with Google
         </button>
-        <button onclick="enterDemoMode()" class="text-slate-400 hover:text-white cursor-pointer">
-          Explore as Guest →
-        </button>
+
+        <div class="flex items-center gap-3 text-[11px] text-slate-500">
+          <div class="h-[1px] flex-1 bg-white/10"></div>
+          <span>OR SIGN IN WITH EMAIL</span>
+          <div class="h-[1px] flex-1 bg-white/10"></div>
+        </div>
+
+        <form onsubmit="handleEmailAuth(event)" class="space-y-3">
+          <input id="email-input" type="email" required placeholder="student@university.edu" class="w-full px-4 py-2.5 rounded-xl bg-slate-950/70 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500" />
+          <input id="password-input" type="password" required minlength="6" placeholder="Password (min 6 chars)" class="w-full px-4 py-2.5 rounded-xl bg-slate-950/70 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500" />
+          <button id="submit-auth-btn" type="submit" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm shadow-lg shadow-indigo-600/30 transition cursor-pointer">
+            Boot into Desktop
+          </button>
+        </form>
+
+        <div class="flex items-center justify-between text-xs pt-1">
+          <button id="toggle-auth-mode" onclick="toggleAuthMode()" class="text-indigo-400 hover:text-indigo-300 font-medium cursor-pointer">
+            Create an Account
+          </button>
+          <button onclick="enterDemoMode()" class="text-slate-400 hover:text-white cursor-pointer">
+            Explore as Guest →
+          </button>
+        </div>
       </div>
     </div>
   </div>
@@ -316,6 +414,16 @@
       await deferredInstallPrompt.userChoice;
       deferredInstallPrompt = null;
       document.getElementById('install-pwa-btn')?.classList.add('hidden');
+    }
+
+    // ==========================================
+    // REPLAY APPLE-STYLE BOOT GREETING
+    // ==========================================
+    function replayBootGreeting() {
+      const stage = document.getElementById('boot-stage');
+      if (!stage) return;
+      const clone = stage.cloneNode(true);
+      stage.parentNode.replaceChild(clone, stage);
     }
 
     // ==========================================
@@ -631,6 +739,7 @@
       isDemoMode = false;
       document.getElementById('desktop-view').classList.add('hidden');
       document.getElementById('auth-view').classList.remove('hidden');
+      replayBootGreeting();
     }
 
     async function signOut() {
