@@ -203,6 +203,11 @@
           <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-slate-600 to-slate-800 flex items-center justify-center text-xl shadow-lg group-hover:scale-105 transition">🎨</div>
           <span class="text-[11px] font-medium text-white drop-shadow">Personalize</span>
         </button>
+
+        <button onclick="window.open('https://yts.vg/', '_blank', 'noopener,noreferrer')" class="group w-20 p-2 rounded-2xl hover:bg-white/10 flex flex-col items-center gap-1.5 text-center transition cursor-pointer">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-500 to-lime-600 flex items-center justify-center text-xl shadow-lg group-hover:scale-105 transition">🎬</div>
+          <span class="text-[11px] font-medium text-white drop-shadow">YTS Movies</span>
+        </button>
       </div>
 
       <!-- DESKTOP PROFILE & LIVE STATUS WIDGET (RIGHT) -->
@@ -243,6 +248,39 @@
 
       <!-- FLOATING APP WINDOWS LAYER -->
       <div id="windows-layer" class="absolute inset-0 pointer-events-none"></div>
+
+      <!-- BIG CALL SCREEN OVERLAY -->
+      <div id="big-call-screen" class="hidden fixed inset-0 z-50 bg-slate-950/92 backdrop-blur-2xl flex flex-col items-center justify-between p-6 sm:p-10">
+        <div class="w-full max-w-2xl flex items-center justify-between">
+          <span class="px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-semibold flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+            <span>Campus OS Voice Call</span>
+          </span>
+          <button onclick="toggleBigCallScreen(false)" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold cursor-pointer transition">
+            ↙ Minimize to Chat
+          </button>
+        </div>
+
+        <div class="flex flex-col items-center text-center space-y-5 my-auto">
+          <div class="relative flex items-center justify-center">
+            <div id="big-call-pulse-ring" class="absolute w-36 h-36 sm:w-40 sm:h-40 rounded-full bg-emerald-500/25 animate-ping"></div>
+            <div id="big-call-avatar" class="relative w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-4xl sm:text-5xl font-extrabold text-white shadow-2xl border-4 border-white/20">
+              S
+            </div>
+          </div>
+
+          <div class="space-y-1.5">
+            <h2 id="big-call-peer-name" class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">Student</h2>
+            <p id="big-call-status-text" class="text-sm text-emerald-300 font-medium">📡 Ringing Student...</p>
+          </div>
+
+          <div id="big-call-timer" class="px-5 py-2 rounded-2xl bg-white/5 border border-white/10 font-mono-code text-2xl sm:text-3xl font-bold text-white tracking-widest">
+            00:00
+          </div>
+        </div>
+
+        <div id="big-call-controls" class="flex flex-wrap items-center justify-center gap-3 pb-4"></div>
+      </div>
 
       <!-- SPOTLIGHT COMMAND PALETTE (Ctrl+K) -->
       <div id="spotlight-modal" onclick="if(event.target===this) toggleSpotlight(false)" class="hidden fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-start justify-center pt-20 px-4">
@@ -295,6 +333,9 @@
           </button>
           <button onclick="openApp('settings'); toggleStartMenu(false)" class="flex items-center gap-2.5 p-2 rounded-xl hover:bg-white/10 text-left transition cursor-pointer">
             <span class="text-lg">🎨</span><div><p class="text-xs font-semibold text-white">Personalize</p><p class="text-[10px] text-slate-400">Themes &amp; Profile</p></div>
+          </button>
+          <button onclick="window.open('https://yts.vg/', '_blank', 'noopener,noreferrer'); toggleStartMenu(false)" class="flex items-center gap-2.5 p-2 rounded-xl hover:bg-white/10 text-left transition cursor-pointer">
+            <span class="text-lg">🎬</span><div><p class="text-xs font-semibold text-white">YTS Movies</p><p class="text-[10px] text-slate-400">Launch Site ↗</p></div>
           </button>
         </div>
       </div>
@@ -655,28 +696,29 @@
       return document.querySelector('#win-body-lounge textarea[data-chat-composer="1"]');
     }
 
-    // Safe re-render of Messenger that preserves typed input and cursor position
     function safeRenderLounge(autoScroll = false) {
-      if (!openWindows['lounge']) return;
-      const existingInput = getChatInputEl();
-      const hadFocus = document.activeElement === existingInput;
-      const selStart = existingInput?.selectionStart ?? null;
-      const selEnd = existingInput?.selectionEnd ?? null;
-      if (existingInput) draftChatInput = existingInput.value;
+      if (openWindows['lounge']) {
+        const existingInput = getChatInputEl();
+        const hadFocus = document.activeElement === existingInput;
+        const selStart = existingInput?.selectionStart ?? null;
+        const selEnd = existingInput?.selectionEnd ?? null;
+        if (existingInput) draftChatInput = existingInput.value;
 
-      renderAppContent('lounge');
+        renderAppContent('lounge');
 
-      const restoredInput = getChatInputEl();
-      if (restoredInput) {
-        restoredInput.value = draftChatInput;
-        if (hadFocus) {
-          restoredInput.focus();
-          if (selStart !== null && selEnd !== null) {
-            try { restoredInput.setSelectionRange(selStart, selEnd); } catch (_) {}
+        const restoredInput = getChatInputEl();
+        if (restoredInput) {
+          restoredInput.value = draftChatInput;
+          if (hadFocus) {
+            restoredInput.focus();
+            if (selStart !== null && selEnd !== null) {
+              try { restoredInput.setSelectionRange(selStart, selEnd); } catch (_) {}
+            }
           }
         }
+        if (autoScroll) scrollChatToBottom();
       }
-      if (autoScroll) scrollChatToBottom();
+      renderBigCallScreen();
     }
 
     async function fetchLoungePosts(autoScroll = false) {
@@ -867,9 +909,12 @@
             callPeer = { user_id: payload.from_id, name: payload.from_name || 'Student' };
             pendingOffer = payload.offer;
             callState = 'incoming';
+            isBigCallScreen = true;
+            startRingtone('incoming');
             openApp('lounge');
             safeRenderLounge(false);
           } else if (payload.kind === 'call_answer' && peerConnection) {
+            stopRingtone();
             await peerConnection.setRemoteDescription(new RTCSessionDescription(payload.answer));
             callState = 'connected';
             startCallDurationTimer();
@@ -922,7 +967,6 @@
           const chatOnline = document.getElementById('chat-header-online');
           if (chatOnline) chatOnline.textContent = `${count} online`;
 
-          // Skip re-render while user is actively typing in the chat box
           if (openWindows['lounge'] && document.activeElement !== getChatInputEl()) {
             safeRenderLounge(false);
           }
@@ -968,7 +1012,7 @@
     }
 
     // ==========================================
-    // WEBRTC 1-ON-1 VOICE CALLS (VIA SUPABASE REALTIME)
+    // WEBRTC VOICE CALLS + RINGTONE + BIG CALL SCREEN
     // ==========================================
     let peerConnection = null;
     let localAudioStream = null;
@@ -978,6 +1022,13 @@
     let isMicMuted = false;
     let callTimerInterval = null;
     let callDurationSec = 0;
+
+    // Ringtone & Big Call Screen State
+    let isRingtoneMuted = JSON.parse(localStorage.getItem('campus_os_ringtone_muted') || 'false');
+    let ringtoneInterval = null;
+    let ringtoneAudioCtx = null;
+    let activeRingtoneMode = null; // 'incoming' | 'outgoing' | null
+    let isBigCallScreen = false;
 
     const RTC_CONFIG = {
       iceServers: [
@@ -990,6 +1041,160 @@
       const m = Math.floor(sec / 60).toString().padStart(2, '0');
       const s = (sec % 60).toString().padStart(2, '0');
       return `${m}:${s}`;
+    }
+
+    function playRingtoneBurst(mode) {
+      if (isRingtoneMuted) return;
+      try {
+        if (!ringtoneAudioCtx) {
+          ringtoneAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (ringtoneAudioCtx.state === 'suspended') {
+          ringtoneAudioCtx.resume();
+        }
+        const now = ringtoneAudioCtx.currentTime;
+
+        if (mode === 'incoming') {
+          const notesHz = [523.25, 659.25, 783.99];
+          notesHz.forEach((freq, idx) => {
+            const osc = ringtoneAudioCtx.createOscillator();
+            const gain = ringtoneAudioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now + idx * 0.14);
+            gain.gain.setValueAtTime(0.001, now + idx * 0.14);
+            gain.gain.exponentialRampToValueAtTime(0.14, now + idx * 0.14 + 0.03);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.14 + 0.35);
+            osc.connect(gain);
+            gain.connect(ringtoneAudioCtx.destination);
+            osc.start(now + idx * 0.14);
+            osc.stop(now + idx * 0.14 + 0.38);
+          });
+        } else {
+          [0, 0.25].forEach((offset) => {
+            const osc = ringtoneAudioCtx.createOscillator();
+            const gain = ringtoneAudioCtx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(440, now + offset);
+            gain.gain.setValueAtTime(0.001, now + offset);
+            gain.gain.exponentialRampToValueAtTime(0.09, now + offset + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.18);
+            osc.connect(gain);
+            gain.connect(ringtoneAudioCtx.destination);
+            osc.start(now + offset);
+            osc.stop(now + offset + 0.2);
+          });
+        }
+      } catch (_) {}
+    }
+
+    function startRingtone(mode) {
+      stopRingtone();
+      activeRingtoneMode = mode;
+      if (isRingtoneMuted) return;
+      playRingtoneBurst(mode);
+      ringtoneInterval = setInterval(() => {
+        playRingtoneBurst(mode);
+      }, mode === 'incoming' ? 2200 : 2800);
+    }
+
+    function stopRingtone() {
+      clearInterval(ringtoneInterval);
+      ringtoneInterval = null;
+      activeRingtoneMode = null;
+    }
+
+    function toggleRingtoneMute() {
+      isRingtoneMuted = !isRingtoneMuted;
+      localStorage.setItem('campus_os_ringtone_muted', JSON.stringify(isRingtoneMuted));
+      if (isRingtoneMuted) {
+        clearInterval(ringtoneInterval);
+        ringtoneInterval = null;
+      } else if (callState === 'incoming' || callState === 'calling') {
+        startRingtone(callState === 'incoming' ? 'incoming' : 'outgoing');
+      }
+      safeRenderLounge(false);
+    }
+
+    function toggleBigCallScreen(forceState) {
+      if (callState === 'idle') {
+        isBigCallScreen = false;
+      } else {
+        isBigCallScreen = typeof forceState === 'boolean' ? forceState : !isBigCallScreen;
+      }
+      renderBigCallScreen();
+    }
+
+    function renderBigCallScreen() {
+      const overlay = document.getElementById('big-call-screen');
+      if (!overlay) return;
+
+      if (callState === 'idle' || !isBigCallScreen || !callPeer) {
+        overlay.classList.add('hidden');
+        return;
+      }
+
+      overlay.classList.remove('hidden');
+
+      const avatarEl = document.getElementById('big-call-avatar');
+      const pulseEl = document.getElementById('big-call-pulse-ring');
+      const nameEl = document.getElementById('big-call-peer-name');
+      const statusEl = document.getElementById('big-call-status-text');
+      const timerEl = document.getElementById('big-call-timer');
+      const controlsEl = document.getElementById('big-call-controls');
+
+      if (avatarEl) {
+        avatarEl.textContent = (callPeer.name || 'S').charAt(0).toUpperCase();
+        avatarEl.className = `relative w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-gradient-to-br ${getAvatarColor(callPeer.name)} flex items-center justify-center text-4xl sm:text-5xl font-extrabold text-white shadow-2xl border-4 border-white/20`;
+      }
+      if (pulseEl) {
+        pulseEl.classList.toggle('hidden', callState === 'connected');
+      }
+      if (nameEl) nameEl.textContent = callPeer.name || 'Student';
+      if (statusEl) {
+        statusEl.textContent =
+          callState === 'incoming' ? '📲 Incoming Voice Call...' :
+          callState === 'calling' ? '📡 Ringing Student...' :
+          '🔒 Connected • End-to-End WebRTC Audio';
+      }
+      if (timerEl) {
+        timerEl.textContent = callState === 'connected' ? formatCallTime(callDurationSec) : '00:00';
+      }
+
+      if (controlsEl) {
+        controlsEl.innerHTML = `
+          <button onclick="toggleRingtoneMute()" class="px-4 py-3 rounded-2xl border text-xs font-semibold flex items-center gap-2 cursor-pointer transition ${
+            isRingtoneMuted
+              ? 'bg-amber-500/20 border-amber-400/40 text-amber-200'
+              : 'bg-white/10 hover:bg-white/15 border-white/15 text-white'
+          }">
+            <span>${isRingtoneMuted ? '🔕' : '🔔'}</span>
+            <span>${isRingtoneMuted ? 'Ringtone Muted' : 'Ringtone On'}</span>
+          </button>
+
+          ${callState === 'incoming' ? `
+            <button onclick="acceptIncomingCall()" class="px-7 py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-bold flex items-center gap-2 shadow-lg shadow-emerald-600/30 cursor-pointer transition">
+              <span>📞</span>
+              <span>Accept Call</span>
+            </button>
+          ` : ''}
+
+          ${callState === 'connected' ? `
+            <button onclick="toggleCallMute()" class="px-5 py-3.5 rounded-2xl border text-sm font-semibold flex items-center gap-2 cursor-pointer transition ${
+              isMicMuted
+                ? 'bg-amber-500/25 border-amber-400/40 text-amber-200'
+                : 'bg-white/10 hover:bg-white/15 border-white/15 text-white'
+            }">
+              <span>${isMicMuted ? '🔇' : '🎙️'}</span>
+              <span>${isMicMuted ? 'Unmute Mic' : 'Mute Mic'}</span>
+            </button>
+          ` : ''}
+
+          <button onclick="endVoiceCall(true)" class="px-7 py-3.5 rounded-2xl bg-rose-600 hover:bg-rose-500 text-white text-sm font-bold flex items-center gap-2 shadow-lg shadow-rose-600/30 cursor-pointer transition">
+            <span>📵</span>
+            <span>${callState === 'incoming' ? 'Decline' : 'End Call'}</span>
+          </button>
+        `;
+      }
     }
 
     function createPeerConnection(targetUserId) {
@@ -1033,6 +1238,8 @@
         callPeer = { user_id: targetUserId, name: targetName };
         callState = 'calling';
         isMicMuted = false;
+        isBigCallScreen = true;
+        startRingtone('outgoing');
         safeRenderLounge(false);
 
         peerConnection = createPeerConnection(targetUserId);
@@ -1061,6 +1268,7 @@
     async function acceptIncomingCall() {
       if (callState !== 'incoming' || !pendingOffer || !callPeer) return;
       try {
+        stopRingtone();
         localAudioStream = await navigator.mediaDevices.getUserMedia({ audio: true, video: false });
         peerConnection = createPeerConnection(callPeer.user_id);
         localAudioStream.getTracks().forEach(track => peerConnection.addTrack(track, localAudioStream));
@@ -1102,12 +1310,16 @@
       callDurationSec = 0;
       callTimerInterval = setInterval(() => {
         callDurationSec++;
+        const formatted = formatCallTime(callDurationSec);
         const el = document.getElementById('voice-call-timer');
-        if (el) el.textContent = formatCallTime(callDurationSec);
+        if (el) el.textContent = formatted;
+        const bigEl = document.getElementById('big-call-timer');
+        if (bigEl) bigEl.textContent = formatted;
       }, 1000);
     }
 
     function endVoiceCall(notifyPeer = true) {
+      stopRingtone();
       if (notifyPeer && callPeer && liveChannel && currentUser?.id) {
         liveChannel.send({
           type: 'broadcast',
@@ -1130,6 +1342,7 @@
       pendingOffer = null;
       isMicMuted = false;
       callDurationSec = 0;
+      isBigCallScreen = false;
       safeRenderLounge(false);
     }
 
@@ -1144,6 +1357,7 @@
       if (e.key === 'Escape') {
         toggleSpotlight(false);
         toggleStartMenu(false);
+        if (isBigCallScreen) toggleBigCallScreen(false);
       }
     });
 
@@ -1165,6 +1379,7 @@
       const container = document.getElementById('spotlight-results');
       const appMatches = Object.values(APPS).filter(a => a.title.toLowerCase().includes(q));
       const noteMatches = notes.filter(n => n.title.toLowerCase().includes(q) || n.content.toLowerCase().includes(q));
+      const showYts = 'yts movies'.includes(q) || 'torrents'.includes(q);
 
       container.innerHTML = `
         ${appMatches.map(a => `
@@ -1173,6 +1388,12 @@
             <span class="text-[10px] text-slate-400">App</span>
           </button>
         `).join('')}
+        ${showYts ? `
+          <button onclick="window.open('https://yts.vg/', '_blank', 'noopener,noreferrer'); toggleSpotlight(false)" class="w-full flex items-center justify-between px-3 py-2 rounded-xl hover:bg-emerald-600/30 text-left transition cursor-pointer">
+            <span class="flex items-center gap-2.5 text-xs font-semibold text-white"><span>🎬</span><span>Launch YTS Movies</span></span>
+            <span class="text-[10px] text-emerald-400">Site ↗</span>
+          </button>
+        ` : ''}
         ${q && noteMatches.map(n => `
           <button onclick="selectNote(${n.id}); openApp('notes'); toggleSpotlight(false)" class="w-full flex items-center justify-between px-3 py-2 rounded-xl hover:bg-amber-600/20 text-left transition cursor-pointer">
             <span class="flex items-center gap-2.5 text-xs text-slate-200"><span>📝</span><span>Note: ${n.title}</span></span>
@@ -1224,6 +1445,13 @@
         `;
         dock.appendChild(btn);
       });
+
+      const ytsDockBtn = document.createElement('button');
+      ytsDockBtn.onclick = () => window.open('https://yts.vg/', '_blank', 'noopener,noreferrer');
+      ytsDockBtn.title = 'YTS Movies (Opens in New Tab)';
+      ytsDockBtn.className = 'relative w-10 h-10 shrink-0 rounded-xl flex items-center justify-center text-lg transition cursor-pointer hover:bg-white/10';
+      ytsDockBtn.innerHTML = '<span>🎬</span>';
+      dock.appendChild(ytsDockBtn);
     }
 
     function openApp(appId) {
@@ -2051,23 +2279,29 @@
                 `}
               </div>
 
-              <!-- Active / Incoming Voice Call Banner -->
+              <!-- Active / Incoming Voice Call Banner with Ringtone & Big Screen Toggles -->
               ${callState !== 'idle' && callPeer ? `
                 <div class="mx-4 mt-2.5 px-3.5 py-2.5 rounded-xl bg-emerald-500/15 border border-emerald-400/35 flex items-center justify-between gap-2 shrink-0">
-                  <div class="flex items-center gap-2.5 overflow-hidden">
+                  <div onclick="toggleBigCallScreen(true)" class="flex items-center gap-2.5 overflow-hidden cursor-pointer group">
                     <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping shrink-0"></span>
                     <div class="overflow-hidden">
-                      <p class="text-xs font-bold text-white truncate">
+                      <p class="text-xs font-bold text-white truncate group-hover:text-emerald-200 transition">
                         ${callState === 'incoming' ? `Incoming call from ${escapeHtml(callPeer.name)}` :
                           callState === 'calling' ? `Calling ${escapeHtml(callPeer.name)}...` :
                           `In call with ${escapeHtml(callPeer.name)}`}
                       </p>
                       <p id="voice-call-timer" class="text-[10px] font-mono-code text-emerald-300">
-                        ${callState === 'connected' ? formatCallTime(callDurationSec) : 'WebRTC Encrypted Audio'}
+                        ${callState === 'connected' ? formatCallTime(callDurationSec) : 'Click to open Big Call Screen'}
                       </p>
                     </div>
                   </div>
                   <div class="flex items-center gap-1.5 shrink-0">
+                    <button onclick="toggleRingtoneMute()" class="px-2 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-white text-[11px] cursor-pointer" title="${isRingtoneMuted ? 'Unmute Ringtone' : 'Mute Ringtone'}">
+                      ${isRingtoneMuted ? '🔕' : '🔔'}
+                    </button>
+                    <button onclick="toggleBigCallScreen(true)" class="px-2.5 py-1 rounded-lg bg-indigo-600/80 hover:bg-indigo-500 text-white text-[11px] font-semibold cursor-pointer" title="Expand Big Call Screen">
+                      ⛶ Big Screen
+                    </button>
                     ${callState === 'incoming' ? `
                       <button onclick="acceptIncomingCall()" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-semibold cursor-pointer">Accept</button>
                     ` : ''}
