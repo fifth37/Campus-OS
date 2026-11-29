@@ -68,8 +68,11 @@
   <div id="auth-view" class="wallpaper-nebula min-h-screen w-screen flex items-center justify-center p-4">
     <div class="os-glass w-full max-w-md rounded-3xl p-7 shadow-2xl space-y-6">
       <div class="text-center space-y-2">
-        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-2xl mx-auto shadow-lg shadow-indigo-500/30">
-          🚀
+        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white mx-auto shadow-lg shadow-indigo-500/30">
+          <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/>
+          </svg>
         </div>
         <h1 class="text-2xl font-extrabold tracking-tight text-white">Campus OS</h1>
         <p class="text-xs text-slate-400">Study, stream YouTube, chat &amp; voice call live in one cloud desktop</p>
@@ -121,7 +124,10 @@
     <header class="h-9 px-4 bg-slate-950/75 backdrop-blur-xl border-b border-white/10 flex items-center justify-between text-xs z-50 shrink-0">
       <div class="flex items-center gap-3">
         <button onclick="toggleStartMenu()" class="flex items-center gap-1.5 font-bold text-white hover:text-indigo-300 transition cursor-pointer">
-          <span>🚀</span>
+          <svg class="w-4 h-4 text-indigo-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/>
+          </svg>
           <span>Campus OS</span>
         </button>
         <span id="cloud-sync-badge" class="hidden sm:inline px-2 py-0.5 text-[10px] font-medium bg-emerald-500/15 text-emerald-300 border border-emerald-500/25 rounded-full">
@@ -138,7 +144,7 @@
 
       <div class="flex items-center gap-3">
         <button onclick="toggleSpotlight()" class="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-[11px] text-slate-300 cursor-pointer">
-          <span>🔍</span>
+          <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path stroke-linecap="round" d="M21 21l-4.35-4.35"/></svg>
           <span>Search</span>
           <kbd class="text-[9px] px-1 rounded bg-slate-800 text-slate-400">Ctrl+K</kbd>
         </button>
@@ -153,62 +159,7 @@
     <main class="flex-1 relative overflow-hidden p-4">
 
       <!-- DESKTOP APP SHORTCUT ICONS (LEFT) -->
-      <div class="grid grid-flow-col grid-rows-5 gap-3 w-fit z-10 relative">
-        <button onclick="openApp('youtube')" class="group w-20 p-2 rounded-2xl hover:bg-white/10 flex flex-col items-center gap-1.5 text-center transition cursor-pointer">
-          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-rose-500 to-red-600 flex items-center justify-center text-xl shadow-lg group-hover:scale-105 transition">▶️</div>
-          <span class="text-[11px] font-medium text-white drop-shadow">YouTube</span>
-        </button>
-
-        <button onclick="openApp('focus')" class="group w-20 p-2 rounded-2xl hover:bg-white/10 flex flex-col items-center gap-1.5 text-center transition cursor-pointer">
-          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-xl shadow-lg group-hover:scale-105 transition">🎧</div>
-          <span class="text-[11px] font-medium text-white drop-shadow">Focus Timer</span>
-        </button>
-
-        <button onclick="openApp('tasks')" class="group w-20 p-2 rounded-2xl hover:bg-white/10 flex flex-col items-center gap-1.5 text-center transition cursor-pointer">
-          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center text-xl shadow-lg group-hover:scale-105 transition">✅</div>
-          <span class="text-[11px] font-medium text-white drop-shadow">Tasks</span>
-        </button>
-
-        <button onclick="openApp('notes')" class="group w-20 p-2 rounded-2xl hover:bg-white/10 flex flex-col items-center gap-1.5 text-center transition cursor-pointer">
-          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center text-xl shadow-lg group-hover:scale-105 transition">📝</div>
-          <span class="text-[11px] font-medium text-white drop-shadow">Scratchpad</span>
-        </button>
-
-        <button onclick="openApp('study')" class="group w-20 p-2 rounded-2xl hover:bg-white/10 flex flex-col items-center gap-1.5 text-center transition cursor-pointer">
-          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center text-xl shadow-lg group-hover:scale-105 transition">🧠</div>
-          <span class="text-[11px] font-medium text-white drop-shadow">Study Buddy</span>
-        </button>
-
-        <button onclick="openApp('lounge')" class="group w-20 p-2 rounded-2xl hover:bg-white/10 flex flex-col items-center gap-1.5 text-center transition cursor-pointer">
-          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-sky-500 to-indigo-600 flex items-center justify-center text-xl shadow-lg group-hover:scale-105 transition">💬</div>
-          <span class="text-[11px] font-medium text-white drop-shadow">Messenger</span>
-        </button>
-
-        <button onclick="openApp('arcade')" class="group w-20 p-2 rounded-2xl hover:bg-white/10 flex flex-col items-center gap-1.5 text-center transition cursor-pointer">
-          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-pink-500 to-rose-600 flex items-center justify-center text-xl shadow-lg group-hover:scale-105 transition">🕹️</div>
-          <span class="text-[11px] font-medium text-white drop-shadow">Arcade Zone</span>
-        </button>
-
-        <button onclick="openApp('habits')" class="group w-20 p-2 rounded-2xl hover:bg-white/10 flex flex-col items-center gap-1.5 text-center transition cursor-pointer">
-          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-orange-500 to-red-600 flex items-center justify-center text-xl shadow-lg group-hover:scale-105 transition">🔥</div>
-          <span class="text-[11px] font-medium text-white drop-shadow">Habits</span>
-        </button>
-
-        <button onclick="openApp('calc')" class="group w-20 p-2 rounded-2xl hover:bg-white/10 flex flex-col items-center gap-1.5 text-center transition cursor-pointer">
-          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-violet-500 to-fuchsia-600 flex items-center justify-center text-xl shadow-lg group-hover:scale-105 transition">🧮</div>
-          <span class="text-[11px] font-medium text-white drop-shadow">Calculator</span>
-        </button>
-
-        <button onclick="openApp('settings')" class="group w-20 p-2 rounded-2xl hover:bg-white/10 flex flex-col items-center gap-1.5 text-center transition cursor-pointer">
-          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-slate-600 to-slate-800 flex items-center justify-center text-xl shadow-lg group-hover:scale-105 transition">🎨</div>
-          <span class="text-[11px] font-medium text-white drop-shadow">Personalize</span>
-        </button>
-
-        <button onclick="window.open('https://yts.vg/', '_blank', 'noopener,noreferrer')" class="group w-20 p-2 rounded-2xl hover:bg-white/10 flex flex-col items-center gap-1.5 text-center transition cursor-pointer">
-          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-500 to-lime-600 flex items-center justify-center text-xl shadow-lg group-hover:scale-105 transition">🎬</div>
-          <span class="text-[11px] font-medium text-white drop-shadow">YTS Movies</span>
-        </button>
-      </div>
+      <div id="desktop-shortcuts-grid" class="grid grid-flow-col grid-rows-5 gap-3 w-fit z-10 relative"></div>
 
       <!-- DESKTOP PROFILE & LIVE STATUS WIDGET (RIGHT) -->
       <div class="hidden lg:block absolute top-5 right-5 w-72 os-glass rounded-2xl p-4 space-y-3.5 z-10 shadow-xl">
@@ -303,41 +254,7 @@
         </div>
 
         <p class="text-[10px] font-semibold uppercase tracking-wider text-slate-400 mb-2.5">All Applications</p>
-        <div class="grid grid-cols-2 gap-2 max-h-64 overflow-y-auto custom-scrollbar">
-          <button onclick="openApp('youtube'); toggleStartMenu(false)" class="flex items-center gap-2.5 p-2 rounded-xl hover:bg-white/10 text-left transition cursor-pointer">
-            <span class="text-lg">▶️</span><div><p class="text-xs font-semibold text-white">YouTube Music</p><p class="text-[10px] text-slate-400">Search &amp; Stream</p></div>
-          </button>
-          <button onclick="openApp('focus'); toggleStartMenu(false)" class="flex items-center gap-2.5 p-2 rounded-xl hover:bg-white/10 text-left transition cursor-pointer">
-            <span class="text-lg">🎧</span><div><p class="text-xs font-semibold text-white">Focus Timer</p><p class="text-[10px] text-slate-400">Pomodoro &amp; Rain</p></div>
-          </button>
-          <button onclick="openApp('tasks'); toggleStartMenu(false)" class="flex items-center gap-2.5 p-2 rounded-xl hover:bg-white/10 text-left transition cursor-pointer">
-            <span class="text-lg">✅</span><div><p class="text-xs font-semibold text-white">Tasks &amp; Goals</p><p class="text-[10px] text-slate-400">Cloud Planner</p></div>
-          </button>
-          <button onclick="openApp('notes'); toggleStartMenu(false)" class="flex items-center gap-2.5 p-2 rounded-xl hover:bg-white/10 text-left transition cursor-pointer">
-            <span class="text-lg">📝</span><div><p class="text-xs font-semibold text-white">Scratchpad</p><p class="text-[10px] text-slate-400">Cloud Notes</p></div>
-          </button>
-          <button onclick="openApp('study'); toggleStartMenu(false)" class="flex items-center gap-2.5 p-2 rounded-xl hover:bg-white/10 text-left transition cursor-pointer">
-            <span class="text-lg">🧠</span><div><p class="text-xs font-semibold text-white">Study Buddy</p><p class="text-[10px] text-slate-400">Cards &amp; Summarizer</p></div>
-          </button>
-          <button onclick="openApp('lounge'); toggleStartMenu(false)" class="flex items-center gap-2.5 p-2 rounded-xl hover:bg-white/10 text-left transition cursor-pointer">
-            <span class="text-lg">💬</span><div><p class="text-xs font-semibold text-white">Messenger</p><p class="text-[10px] text-slate-400">Global, DMs &amp; Calls</p></div>
-          </button>
-          <button onclick="openApp('arcade'); toggleStartMenu(false)" class="flex items-center gap-2.5 p-2 rounded-xl hover:bg-white/10 text-left transition cursor-pointer">
-            <span class="text-lg">🕹️</span><div><p class="text-xs font-semibold text-white">Arcade Zone</p><p class="text-[10px] text-slate-400">Snake, 2048 &amp; Typing</p></div>
-          </button>
-          <button onclick="openApp('habits'); toggleStartMenu(false)" class="flex items-center gap-2.5 p-2 rounded-xl hover:bg-white/10 text-left transition cursor-pointer">
-            <span class="text-lg">🔥</span><div><p class="text-xs font-semibold text-white">Habit Streaks</p><p class="text-[10px] text-slate-400">Daily Consistency</p></div>
-          </button>
-          <button onclick="openApp('calc'); toggleStartMenu(false)" class="flex items-center gap-2.5 p-2 rounded-xl hover:bg-white/10 text-left transition cursor-pointer">
-            <span class="text-lg">🧮</span><div><p class="text-xs font-semibold text-white">Sci Calculator</p><p class="text-[10px] text-slate-400">Math &amp; Grade Calc</p></div>
-          </button>
-          <button onclick="openApp('settings'); toggleStartMenu(false)" class="flex items-center gap-2.5 p-2 rounded-xl hover:bg-white/10 text-left transition cursor-pointer">
-            <span class="text-lg">🎨</span><div><p class="text-xs font-semibold text-white">Personalize</p><p class="text-[10px] text-slate-400">Themes &amp; Profile</p></div>
-          </button>
-          <button onclick="window.open('https://yts.vg/', '_blank', 'noopener,noreferrer'); toggleStartMenu(false)" class="flex items-center gap-2.5 p-2 rounded-xl hover:bg-white/10 text-left transition cursor-pointer">
-            <span class="text-lg">🎬</span><div><p class="text-xs font-semibold text-white">YTS Movies</p><p class="text-[10px] text-slate-400">Launch Site ↗</p></div>
-          </button>
-        </div>
+        <div id="start-menu-grid" class="grid grid-cols-2 gap-2 max-h-64 overflow-y-auto custom-scrollbar"></div>
       </div>
     </main>
 
@@ -345,7 +262,12 @@
     <footer class="h-16 px-4 flex items-center justify-center z-50 shrink-0 pb-2">
       <div class="os-glass px-3 py-2 rounded-2xl flex items-center gap-1.5 sm:gap-2 shadow-2xl border border-white/15 overflow-x-auto max-w-full">
         <button onclick="toggleStartMenu()" class="w-10 h-10 shrink-0 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white flex items-center justify-center font-bold shadow transition cursor-pointer" title="App Launcher">
-          ⊞
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+            <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+            <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+            <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+          </svg>
         </button>
         <div class="h-6 w-[1px] bg-white/15 mx-0.5 shrink-0"></div>
         <div id="dock-apps" class="flex items-center gap-1.5 sm:gap-2"></div>
@@ -404,6 +326,46 @@
     const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
     // ==========================================
+    // DEFAULT SVG APP ICONS & LAUNCHER REGISTRY
+    // ==========================================
+    const APP_ICONS = {
+      youtube:  `<svg class="w-5 h-5 text-white shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>`,
+      focus:    `<svg class="w-5 h-5 text-white shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path stroke-linecap="round" d="M12 9v4l2.5 2.5M9 2h6"/></svg>`,
+      tasks:    `<svg class="w-5 h-5 text-white shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`,
+      notes:    `<svg class="w-5 h-5 text-white shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>`,
+      study:    `<svg class="w-5 h-5 text-white shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>`,
+      lounge:   `<svg class="w-5 h-5 text-white shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>`,
+      arcade:   `<svg class="w-5 h-5 text-white shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/><rect x="2" y="6" width="20" height="12" rx="4"/></svg>`,
+      habits:   `<svg class="w-5 h-5 text-white shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z"/></svg>`,
+      calc:     `<svg class="w-5 h-5 text-white shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path stroke-linecap="round" d="M8 6h8M8 10h2M14 10h2M8 14h2M14 14h2M8 18h2M14 18h2"/></svg>`,
+      settings: `<svg class="w-5 h-5 text-white shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>`,
+      yts:      `<svg class="w-5 h-5 text-white shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 4v16M17 4v16M3 8h4m10 0h4M3 12h18M3 16h4m10 0h4M4 20h16a1 1 0 001-1V5a1 1 0 00-1-1H4a1 1 0 00-1 1v14a1 1 0 001 1z"/></svg>`
+    };
+
+    const PHOTO_WALLPAPER_PRESETS = [
+      { name: 'Night Peaks', url: 'https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1600&q=80' },
+      { name: 'Ocean Horizon', url: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=80' },
+      { name: 'Cyber Rain', url: 'https://images.unsplash.com/photo-1515694346937-94d85e41e6f0?auto=format&fit=crop&w=1600&q=80' }
+    ];
+
+    const APPS = {
+      youtube:  { id: 'youtube',  shortTitle: 'YouTube',     subtitle: 'Search & Stream',    title: 'YouTube Music & Video',   icon: APP_ICONS.youtube,  grad: 'from-rose-500 to-red-600',      width: 640, height: 500 },
+      focus:    { id: 'focus',    shortTitle: 'Focus Timer', subtitle: 'Pomodoro & Rain',    title: 'Focus & Lo-Fi Timer',     icon: APP_ICONS.focus,    grad: 'from-indigo-500 to-purple-600', width: 520, height: 440 },
+      tasks:    { id: 'tasks',    shortTitle: 'Tasks',       subtitle: 'Cloud Planner',      title: 'Tasks & Goals',           icon: APP_ICONS.tasks,    grad: 'from-emerald-500 to-teal-600',  width: 580, height: 450 },
+      notes:    { id: 'notes',    shortTitle: 'Scratchpad',  subtitle: 'Cloud Notes',        title: 'Scratchpad',              icon: APP_ICONS.notes,    grad: 'from-amber-500 to-orange-600',  width: 660, height: 450 },
+      study:    { id: 'study',    shortTitle: 'Study Buddy', subtitle: 'Cards & Summarizer', title: 'Study Buddy',             icon: APP_ICONS.study,    grad: 'from-cyan-500 to-blue-600',     width: 640, height: 480 },
+      lounge:   { id: 'lounge',   shortTitle: 'Messenger',   subtitle: 'Global, DMs & Calls',title: 'Global Campus Messenger', icon: APP_ICONS.lounge,   grad: 'from-sky-500 to-indigo-600',    width: 760, height: 540 },
+      arcade:   { id: 'arcade',   shortTitle: 'Arcade Zone', subtitle: 'Snake, 2048 & Type', title: 'Arcade Zone',             icon: APP_ICONS.arcade,   grad: 'from-pink-500 to-rose-600',     width: 580, height: 520 },
+      habits:   { id: 'habits',   shortTitle: 'Habits',      subtitle: 'Daily Consistency',  title: 'Habit Streaks',           icon: APP_ICONS.habits,   grad: 'from-orange-500 to-red-600',    width: 540, height: 440 },
+      calc:     { id: 'calc',     shortTitle: 'Calculator',  subtitle: 'Math & Grade Calc',  title: 'Scientific Calculator',   icon: APP_ICONS.calc,     grad: 'from-violet-500 to-fuchsia-600',width: 440, height: 500 },
+      settings: { id: 'settings', shortTitle: 'Personalize', subtitle: 'Themes & Wallpapers',title: 'Personalize',             icon: APP_ICONS.settings, grad: 'from-slate-600 to-slate-800',   width: 560, height: 490 }
+    };
+
+    const EXTERNAL_APPS = [
+      { id: 'yts', shortTitle: 'YTS Movies', subtitle: 'Launch Site ↗', title: 'YTS Movies', icon: APP_ICONS.yts, grad: 'from-emerald-500 to-lime-600', url: 'https://yts.vg/' }
+    ];
+
+    // ==========================================
     // STATE & DATA STORES
     // ==========================================
     let isSignUpMode = false;
@@ -427,7 +389,8 @@
     let userPrefs = JSON.parse(localStorage.getItem('campus_os_prefs')) || {
       nickname: 'Student',
       status: '✨ Ready to focus & chill',
-      wallpaper: 'wallpaper-nebula'
+      wallpaper: 'wallpaper-nebula',
+      customWallpaperUrl: ''
     };
 
     let tasks = JSON.parse(localStorage.getItem('campus_os_tasks_v2')) || [
@@ -491,27 +454,56 @@
       autoplay: false
     };
 
-    const APPS = {
-      youtube:  { id: 'youtube',  title: 'YouTube Music & Video',   icon: '▶️', width: 640, height: 500 },
-      focus:    { id: 'focus',    title: 'Focus & Lo-Fi Timer',     icon: '🎧', width: 520, height: 440 },
-      tasks:    { id: 'tasks',    title: 'Tasks & Goals',           icon: '✅', width: 580, height: 450 },
-      notes:    { id: 'notes',    title: 'Scratchpad',              icon: '📝', width: 660, height: 450 },
-      study:    { id: 'study',    title: 'Study Buddy',             icon: '🧠', width: 640, height: 480 },
-      lounge:   { id: 'lounge',   title: 'Global Campus Messenger', icon: '💬', width: 760, height: 540 },
-      arcade:   { id: 'arcade',   title: 'Arcade Zone',             icon: '🕹️', width: 580, height: 520 },
-      habits:   { id: 'habits',   title: 'Habit Streaks',           icon: '🔥', width: 540, height: 440 },
-      calc:     { id: 'calc',     title: 'Scientific Calculator',   icon: '🧮', width: 440, height: 500 },
-      settings: { id: 'settings', title: 'Personalize',             icon: '🎨', width: 540, height: 440 }
-    };
-
     let openWindows = {};
+
+    // ==========================================
+    // RENDER DESKTOP SHORTCUTS & START MENU
+    // ==========================================
+    function renderLaunchers() {
+      const desktopGrid = document.getElementById('desktop-shortcuts-grid');
+      const startGrid = document.getElementById('start-menu-grid');
+      if (!desktopGrid || !startGrid) return;
+
+      const internalApps = Object.values(APPS);
+
+      desktopGrid.innerHTML = [
+        ...internalApps.map(app => `
+          <button onclick="openApp('${app.id}')" class="group w-20 p-2 rounded-2xl hover:bg-white/10 flex flex-col items-center gap-1.5 text-center transition cursor-pointer">
+            <div class="w-11 h-11 rounded-2xl bg-gradient-to-br ${app.grad} flex items-center justify-center shadow-lg group-hover:scale-105 transition">${app.icon}</div>
+            <span class="text-[11px] font-medium text-white drop-shadow">${app.shortTitle}</span>
+          </button>
+        `),
+        ...EXTERNAL_APPS.map(ext => `
+          <button onclick="window.open('${ext.url}', '_blank', 'noopener,noreferrer')" class="group w-20 p-2 rounded-2xl hover:bg-white/10 flex flex-col items-center gap-1.5 text-center transition cursor-pointer">
+            <div class="w-11 h-11 rounded-2xl bg-gradient-to-br ${ext.grad} flex items-center justify-center shadow-lg group-hover:scale-105 transition">${ext.icon}</div>
+            <span class="text-[11px] font-medium text-white drop-shadow">${ext.shortTitle}</span>
+          </button>
+        `)
+      ].join('');
+
+      startGrid.innerHTML = [
+        ...internalApps.map(app => `
+          <button onclick="openApp('${app.id}'); toggleStartMenu(false)" class="flex items-center gap-2.5 p-2 rounded-xl hover:bg-white/10 text-left transition cursor-pointer">
+            <div class="w-8 h-8 rounded-xl bg-gradient-to-br ${app.grad} flex items-center justify-center shrink-0">${app.icon}</div>
+            <div class="overflow-hidden"><p class="text-xs font-semibold text-white truncate">${app.shortTitle}</p><p class="text-[10px] text-slate-400 truncate">${app.subtitle}</p></div>
+          </button>
+        `),
+        ...EXTERNAL_APPS.map(ext => `
+          <button onclick="window.open('${ext.url}', '_blank', 'noopener,noreferrer'); toggleStartMenu(false)" class="flex items-center gap-2.5 p-2 rounded-xl hover:bg-white/10 text-left transition cursor-pointer">
+            <div class="w-8 h-8 rounded-xl bg-gradient-to-br ${ext.grad} flex items-center justify-center shrink-0">${ext.icon}</div>
+            <div class="overflow-hidden"><p class="text-xs font-semibold text-white truncate">${ext.shortTitle}</p><p class="text-[10px] text-slate-400 truncate">${ext.subtitle}</p></div>
+          </button>
+        `)
+      ].join('');
+    }
 
     // ==========================================
     // AUTHENTICATION & BOOT
     // ==========================================
     window.addEventListener('DOMContentLoaded', async () => {
       startClock();
-      applyWallpaper(userPrefs.wallpaper);
+      renderLaunchers();
+      applyWallpaper(userPrefs.wallpaper, userPrefs.customWallpaperUrl);
 
       const { data: { session } } = await supabaseClient.auth.getSession();
       if (session && session.user) {
@@ -818,7 +810,7 @@
           if (Array.isArray(userData.flashcards) && userData.flashcards.length) flashcards = userData.flashcards;
           if (userData.prefs && userData.prefs.nickname) {
             userPrefs = { ...userPrefs, ...userData.prefs };
-            applyWallpaper(userPrefs.wallpaper);
+            applyWallpaper(userPrefs.wallpaper, userPrefs.customWallpaperUrl);
             syncUserUI(false);
           }
           updateWidgets();
@@ -1016,18 +1008,17 @@
     // ==========================================
     let peerConnection = null;
     let localAudioStream = null;
-    let callState = 'idle'; // 'idle' | 'calling' | 'incoming' | 'connected'
-    let callPeer = null;    // { user_id, name }
+    let callState = 'idle';
+    let callPeer = null;
     let pendingOffer = null;
     let isMicMuted = false;
     let callTimerInterval = null;
     let callDurationSec = 0;
 
-    // Ringtone & Big Call Screen State
     let isRingtoneMuted = JSON.parse(localStorage.getItem('campus_os_ringtone_muted') || 'false');
     let ringtoneInterval = null;
     let ringtoneAudioCtx = null;
-    let activeRingtoneMode = null; // 'incoming' | 'outgoing' | null
+    let activeRingtoneMode = null;
     let isBigCallScreen = false;
 
     const RTC_CONFIG = {
@@ -1378,25 +1369,34 @@
       const q = query.trim().toLowerCase();
       const container = document.getElementById('spotlight-results');
       const appMatches = Object.values(APPS).filter(a => a.title.toLowerCase().includes(q));
+      const extMatches = EXTERNAL_APPS.filter(ext => ext.title.toLowerCase().includes(q) || 'torrents'.includes(q));
       const noteMatches = notes.filter(n => n.title.toLowerCase().includes(q) || n.content.toLowerCase().includes(q));
-      const showYts = 'yts movies'.includes(q) || 'torrents'.includes(q);
 
       container.innerHTML = `
         ${appMatches.map(a => `
           <button onclick="openApp('${a.id}'); toggleSpotlight(false)" class="w-full flex items-center justify-between px-3 py-2 rounded-xl hover:bg-indigo-600/30 text-left transition cursor-pointer">
-            <span class="flex items-center gap-2.5 text-xs font-semibold text-white"><span>${a.icon}</span><span>Open ${a.title}</span></span>
+            <span class="flex items-center gap-2.5 text-xs font-semibold text-white">
+              <span class="w-6 h-6 rounded-lg bg-gradient-to-br ${a.grad} flex items-center justify-center">${a.icon}</span>
+              <span>Open ${a.title}</span>
+            </span>
             <span class="text-[10px] text-slate-400">App</span>
           </button>
         `).join('')}
-        ${showYts ? `
-          <button onclick="window.open('https://yts.vg/', '_blank', 'noopener,noreferrer'); toggleSpotlight(false)" class="w-full flex items-center justify-between px-3 py-2 rounded-xl hover:bg-emerald-600/30 text-left transition cursor-pointer">
-            <span class="flex items-center gap-2.5 text-xs font-semibold text-white"><span>🎬</span><span>Launch YTS Movies</span></span>
+        ${extMatches.map(ext => `
+          <button onclick="window.open('${ext.url}', '_blank', 'noopener,noreferrer'); toggleSpotlight(false)" class="w-full flex items-center justify-between px-3 py-2 rounded-xl hover:bg-emerald-600/30 text-left transition cursor-pointer">
+            <span class="flex items-center gap-2.5 text-xs font-semibold text-white">
+              <span class="w-6 h-6 rounded-lg bg-gradient-to-br ${ext.grad} flex items-center justify-center">${ext.icon}</span>
+              <span>Launch ${ext.title}</span>
+            </span>
             <span class="text-[10px] text-emerald-400">Site ↗</span>
           </button>
-        ` : ''}
+        `).join('')}
         ${q && noteMatches.map(n => `
           <button onclick="selectNote(${n.id}); openApp('notes'); toggleSpotlight(false)" class="w-full flex items-center justify-between px-3 py-2 rounded-xl hover:bg-amber-600/20 text-left transition cursor-pointer">
-            <span class="flex items-center gap-2.5 text-xs text-slate-200"><span>📝</span><span>Note: ${n.title}</span></span>
+            <span class="flex items-center gap-2.5 text-xs text-slate-200">
+              <span class="w-6 h-6 rounded-lg bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center">${APP_ICONS.notes}</span>
+              <span>Note: ${n.title}</span>
+            </span>
             <span class="text-[10px] text-amber-400">Scratchpad</span>
           </button>
         `).join('')}
@@ -1435,23 +1435,25 @@
           else openApp(app.id);
         };
         btn.title = app.title;
-        btn.className = `relative w-10 h-10 shrink-0 rounded-xl flex items-center justify-center text-lg transition cursor-pointer ${
-          isOpen ? 'bg-white/15 border border-white/20 scale-105' : 'hover:bg-white/10'
+        btn.className = `relative w-10 h-10 shrink-0 rounded-xl flex items-center justify-center transition cursor-pointer ${
+          isOpen ? `bg-gradient-to-br ${app.grad} shadow-md scale-105` : 'bg-white/5 hover:bg-white/15'
         }`;
         btn.innerHTML = `
-          <span>${app.icon}</span>
+          ${app.icon}
           ${app.id === 'lounge' && totalUnread > 0 ? `<span class="absolute -top-1 -right-1 min-w-[16px] h-4 px-1 rounded-full bg-rose-500 text-white text-[9px] font-bold flex items-center justify-center shadow">${totalUnread}</span>` : ''}
-          ${isOpen ? `<span class="absolute -bottom-1 w-1.5 h-1.5 rounded-full ${win.minimized ? 'bg-amber-400' : 'bg-indigo-400'}"></span>` : ''}
+          ${isOpen ? `<span class="absolute -bottom-1 w-1.5 h-1.5 rounded-full ${win.minimized ? 'bg-amber-400' : 'bg-white'}"></span>` : ''}
         `;
         dock.appendChild(btn);
       });
 
-      const ytsDockBtn = document.createElement('button');
-      ytsDockBtn.onclick = () => window.open('https://yts.vg/', '_blank', 'noopener,noreferrer');
-      ytsDockBtn.title = 'YTS Movies (Opens in New Tab)';
-      ytsDockBtn.className = 'relative w-10 h-10 shrink-0 rounded-xl flex items-center justify-center text-lg transition cursor-pointer hover:bg-white/10';
-      ytsDockBtn.innerHTML = '<span>🎬</span>';
-      dock.appendChild(ytsDockBtn);
+      EXTERNAL_APPS.forEach(ext => {
+        const extDockBtn = document.createElement('button');
+        extDockBtn.onclick = () => window.open(ext.url, '_blank', 'noopener,noreferrer');
+        extDockBtn.title = `${ext.title} (Opens in New Tab)`;
+        extDockBtn.className = 'relative w-10 h-10 shrink-0 rounded-xl flex items-center justify-center transition cursor-pointer bg-white/5 hover:bg-white/15';
+        extDockBtn.innerHTML = ext.icon;
+        dock.appendChild(extDockBtn);
+      });
     }
 
     function openApp(appId) {
@@ -1507,7 +1509,7 @@
       winEl.innerHTML = `
         <div onmousedown="startDrag(event, '${appId}')" class="h-10 px-4 bg-slate-950/80 border-b border-white/10 flex items-center justify-between cursor-move shrink-0">
           <div class="flex items-center gap-2">
-            <span>${app.icon}</span>
+            <span class="w-5 h-5 rounded-md bg-gradient-to-br ${app.grad} flex items-center justify-center p-0.5">${app.icon}</span>
             <span class="text-xs font-semibold text-white tracking-wide">${app.title}</span>
           </div>
           <div class="flex items-center gap-1.5" onmousedown="event.stopPropagation()">
@@ -2245,7 +2247,6 @@
 
             <!-- Right Main Chat Pane -->
             <div class="flex-1 flex flex-col min-w-0">
-              <!-- Active Conversation Header -->
               <div class="px-4 py-2.5 bg-slate-900/90 border-b border-white/10 flex items-center justify-between gap-2 shrink-0">
                 ${isDmMode ? `
                   <div class="flex items-center gap-2.5 overflow-hidden">
@@ -2279,7 +2280,6 @@
                 `}
               </div>
 
-              <!-- Active / Incoming Voice Call Banner with Ringtone & Big Screen Toggles -->
               ${callState !== 'idle' && callPeer ? `
                 <div class="mx-4 mt-2.5 px-3.5 py-2.5 rounded-xl bg-emerald-500/15 border border-emerald-400/35 flex items-center justify-between gap-2 shrink-0">
                   <div onclick="toggleBigCallScreen(true)" class="flex items-center gap-2.5 overflow-hidden cursor-pointer group">
@@ -2323,7 +2323,6 @@
                 </div>
               ` : ''}
 
-              <!-- Scrollable Messages Stream -->
               <div id="chat-messages-scroll" class="flex-1 overflow-y-auto custom-scrollbar px-4 py-3 space-y-3">
                 ${displayedMessages.length ? displayedMessages.map(m => {
                   const senderId = isDmMode ? m.sender_id : m.user_id;
@@ -2385,10 +2384,8 @@
                 `}
               </div>
 
-              <!-- Typing Indicator Bar -->
               <div id="chat-typing-indicator" class="h-4 px-4 text-[10px] text-sky-300 italic shrink-0">${escapeHtml(typingUserBanner)}</div>
 
-              <!-- Bottom Message Composer -->
               <div class="p-3 bg-slate-900/95 border-t border-white/10 shrink-0">
                 ${isDemoMode ? `
                   <div class="flex items-center justify-between px-3.5 py-2 rounded-xl bg-amber-500/10 border border-amber-500/25 text-xs">
@@ -2609,19 +2606,51 @@
         `;
       }
 
-      // 9. PERSONALIZE & SETTINGS
+      // 9. PERSONALIZE & SETTINGS (GRADIENTS + PHOTO WALLPAPERS)
       if (appId === 'settings') {
+        const isPhotoActive = userPrefs.wallpaper === 'wallpaper-photo' && Boolean(userPrefs.customWallpaperUrl);
         body.innerHTML = `
-          <div class="space-y-5">
+          <div class="space-y-4">
             <div>
-              <p class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2.5">Desktop Atmosphere</p>
-              <div class="grid grid-cols-2 gap-2.5">
-                <button onclick="setWallpaper('wallpaper-nebula')" class="p-2.5 rounded-xl border text-xs font-medium cursor-pointer ${userPrefs.wallpaper === 'wallpaper-nebula' ? 'border-indigo-400 bg-indigo-500/20 text-white' : 'border-white/10 bg-slate-950/50 text-slate-300'}">🌌 Nebula Focus</button>
-                <button onclick="setWallpaper('wallpaper-sunset')" class="p-2.5 rounded-xl border text-xs font-medium cursor-pointer ${userPrefs.wallpaper === 'wallpaper-sunset' ? 'border-rose-400 bg-rose-500/20 text-white' : 'border-white/10 bg-slate-950/50 text-slate-300'}">🌅 Lo-Fi Sunset</button>
-                <button onclick="setWallpaper('wallpaper-mint')" class="p-2.5 rounded-xl border text-xs font-medium cursor-pointer ${userPrefs.wallpaper === 'wallpaper-mint' ? 'border-emerald-400 bg-emerald-500/20 text-white' : 'border-white/10 bg-slate-950/50 text-slate-300'}">🌿 Matcha Chill</button>
-                <button onclick="setWallpaper('wallpaper-midnight')" class="p-2.5 rounded-xl border text-xs font-medium cursor-pointer ${userPrefs.wallpaper === 'wallpaper-midnight' ? 'border-slate-400 bg-slate-500/20 text-white' : 'border-white/10 bg-slate-950/50 text-slate-300'}">🌑 Midnight OLED</button>
+              <p class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Gradient Atmosphere</p>
+              <div class="grid grid-cols-2 gap-2">
+                <button onclick="setWallpaper('wallpaper-nebula')" class="p-2.5 rounded-xl border text-xs font-medium cursor-pointer transition ${userPrefs.wallpaper === 'wallpaper-nebula' ? 'border-indigo-400 bg-indigo-500/20 text-white' : 'border-white/10 bg-slate-950/50 text-slate-300'}">🌌 Nebula Focus</button>
+                <button onclick="setWallpaper('wallpaper-sunset')" class="p-2.5 rounded-xl border text-xs font-medium cursor-pointer transition ${userPrefs.wallpaper === 'wallpaper-sunset' ? 'border-rose-400 bg-rose-500/20 text-white' : 'border-white/10 bg-slate-950/50 text-slate-300'}">🌅 Lo-Fi Sunset</button>
+                <button onclick="setWallpaper('wallpaper-mint')" class="p-2.5 rounded-xl border text-xs font-medium cursor-pointer transition ${userPrefs.wallpaper === 'wallpaper-mint' ? 'border-emerald-400 bg-emerald-500/20 text-white' : 'border-white/10 bg-slate-950/50 text-slate-300'}">🌿 Matcha Chill</button>
+                <button onclick="setWallpaper('wallpaper-midnight')" class="p-2.5 rounded-xl border text-xs font-medium cursor-pointer transition ${userPrefs.wallpaper === 'wallpaper-midnight' ? 'border-slate-400 bg-slate-500/20 text-white' : 'border-white/10 bg-slate-950/50 text-slate-300'}">🌑 Midnight OLED</button>
               </div>
             </div>
+
+            <div class="pt-3 border-t border-white/10 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Photo Wallpaper</p>
+                ${isPhotoActive ? `<span class="text-[10px] text-emerald-400 font-semibold">● Custom Photo Active</span>` : ''}
+              </div>
+
+              <div class="grid grid-cols-3 gap-2">
+                ${PHOTO_WALLPAPER_PRESETS.map(wp => `
+                  <button onclick="setPhotoWallpaperUrl('${wp.url}')" class="group relative h-14 rounded-xl overflow-hidden border text-left cursor-pointer transition ${
+                    isPhotoActive && userPrefs.customWallpaperUrl === wp.url ? 'border-indigo-400 ring-2 ring-indigo-400/40' : 'border-white/15 hover:border-white/40'
+                  }">
+                    <img src="${wp.url}" alt="${wp.name}" class="w-full h-full object-cover group-hover:scale-105 transition" />
+                    <span class="absolute inset-x-0 bottom-0 bg-black/65 px-2 py-0.5 text-[10px] font-medium text-white truncate">${wp.name}</span>
+                  </button>
+                `).join('')}
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2">
+                <label class="px-3.5 py-2 rounded-xl bg-indigo-600/30 hover:bg-indigo-600/45 border border-indigo-400/40 text-xs text-indigo-100 font-semibold cursor-pointer transition shrink-0">
+                  📁 Upload Photo from Device
+                  <input type="file" accept="image/*" onchange="handleWallpaperFileUpload(event)" class="hidden" />
+                </label>
+
+                <form onsubmit="event.preventDefault(); setPhotoWallpaperUrl(document.getElementById('wp-url-input').value)" class="flex-1 flex gap-1.5 min-w-[200px]">
+                  <input id="wp-url-input" type="url" placeholder="Or paste image URL (https://...)..." value="${isPhotoActive && userPrefs.customWallpaperUrl.startsWith('http') ? userPrefs.customWallpaperUrl : ''}" class="flex-1 px-3 py-1.5 rounded-xl bg-slate-950/70 border border-slate-700 text-xs text-white focus:outline-none focus:border-indigo-400" />
+                  <button type="submit" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold text-white cursor-pointer">Apply</button>
+                </form>
+              </div>
+            </div>
+
             <form onsubmit="saveUserPrefs(event)" autocomplete="off" class="space-y-3 pt-3 border-t border-white/10">
               <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Your Desktop Identity</p>
               <div>
@@ -2939,15 +2968,29 @@
       await pushWorkspaceToCloud();
     }
 
-    function applyWallpaper(cls) {
+    // ==========================================
+    // WALLPAPER ENGINE (GRADIENTS + PHOTO UPLOAD/URL)
+    // ==========================================
+    function applyWallpaper(cls, photoUrl = userPrefs.customWallpaperUrl) {
       const desktop = document.getElementById('desktop-view');
       const auth = document.getElementById('auth-view');
-      ['wallpaper-nebula', 'wallpaper-sunset', 'wallpaper-mint', 'wallpaper-midnight'].forEach(c => {
+      const presets = ['wallpaper-nebula', 'wallpaper-sunset', 'wallpaper-mint', 'wallpaper-midnight'];
+
+      presets.forEach(c => {
         desktop.classList.remove(c);
         auth.classList.remove(c);
       });
-      desktop.classList.add(cls);
-      auth.classList.add(cls);
+
+      if (cls === 'wallpaper-photo' && photoUrl) {
+        const bgStyle = `linear-gradient(rgba(7, 11, 20, 0.42), rgba(7, 11, 20, 0.55)), url('${photoUrl}') center/cover no-repeat`;
+        desktop.style.background = bgStyle;
+        auth.style.background = bgStyle;
+      } else {
+        desktop.style.background = '';
+        auth.style.background = '';
+        desktop.classList.add(cls || 'wallpaper-nebula');
+        auth.classList.add(cls || 'wallpaper-nebula');
+      }
     }
 
     async function setWallpaper(cls) {
@@ -2955,6 +2998,37 @@
       applyWallpaper(cls);
       renderAppContent('settings');
       await pushWorkspaceToCloud();
+    }
+
+    async function setPhotoWallpaperUrl(url) {
+      const clean = (url || '').trim();
+      if (!clean) return;
+      userPrefs.wallpaper = 'wallpaper-photo';
+      userPrefs.customWallpaperUrl = clean;
+      applyWallpaper('wallpaper-photo', clean);
+      renderAppContent('settings');
+      await pushWorkspaceToCloud();
+    }
+
+    function handleWallpaperFileUpload(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = async () => {
+          const canvas = document.createElement('canvas');
+          const maxW = 1600;
+          const scale = Math.min(1, maxW / img.width);
+          canvas.width = img.width * scale;
+          canvas.height = img.height * scale;
+          canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+          const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.82);
+          await setPhotoWallpaperUrl(compressedDataUrl);
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
     }
 
     async function saveUserPrefs(e) {
